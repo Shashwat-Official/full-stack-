@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>CSS — Layout, Responsive Design & Effects</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrapper">
+  <h1>CSS: Box Model, Flex/Grid & Responsiveness</h1>
+  <p>This page uses an external stylesheet to demonstrate modern layout and responsive techniques.</p>
+</header>
+
+<main class="wrapper">
+  <section class="grid-2">
+    <article class="card">
+      <h2>Box Model</h2>
+      <div class="code" aria-label="box-model">
+/* width = content + padding + border */
+.card{ padding: 20px; border: 1px solid #dee2e6; border-radius: 1rem; }
+      </div>
+      <p>The cards you see use padding, border and border-radius with shadows to illustrate the box model.</p>
+    </article>
+
+    <article class="card">
+      <h2>Flex vs Grid</h2>
+      <p>This two-column layout is a CSS Grid (<code>.grid-2</code>). The hero on the index uses Flexbox.</p>
+    </article>
+
+    <article class="card">
+      <h2>Responsive Media Query</h2>
+      <p>Resize below 800px: the grid collapses to one column via <code>@media (max-width: 800px)</code>.</p>
+    </article>
+
+    <article class="card">
+      <h2>Transitions & Focus Styles</h2>
+      <p>Interact with the form below to see focus ring and smooth transitions.</p>
+      <form>
+        <input placeholder="Focus me to see effect">
+      </form>
+    </article>
+  </section>
+</main>
+
+<footer class="wrapper small text-muted"><a href="index.html">← Back</a></footer>
+</body>
+</html>

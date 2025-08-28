@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>JavaScript — Interactivity & DOM</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrapper">
+  <h1>JavaScript: DOM, Events, Validation</h1>
+  <p>This page demonstrates three interactive features: dark mode toggle, form validation, and a small calculator.</p>
+</header>
+
+<main class="wrapper grid-2">
+  <section class="card">
+    <h2>Dark Mode Toggle</h2>
+    <button id="toggleTheme">Toggle Dark/Light</button>
+    <p class="small text-muted">Adds/removes a <code>.dark</code> class on <code>&lt;body&gt;</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Form Validation</h2>
+    <form id="signup" novalidate>
+      <label for="em">Email</label>
+      <input id="em" type="email" required>
+      <label for="pw">Password</label>
+      <input id="pw" type="password" required minlength="6">
+      <button>Create account</button>
+      <div id="errors" class="small" aria-live="polite"></div>
+    </form>
+  </section>
+
+  <section class="card">
+    <h2>Mini Calculator</h2>
+    <input id="a" type="number" placeholder="a">
+    <select id="op">
+      <option value="+">+</option>
+      <option value="-">-</option>
+      <option value="*">*</option>
+      <option value="/">/</option>
+    </select>
+    <input id="b" type="number" placeholder="b">
+    <button id="calcBtn">=</button>
+    <output id="out" class="badge-pill"></output>
+  </section>
+
+  <section class="card">
+    <h2>DOM Manipulation (List)</h2>
+    <input id="todoInput" placeholder="Add item"><button id="addTodo">Add</button>
+    <ul id="todoList"></ul>
+  </section>
+</main>
+
+<footer class="wrapper small text-muted"><a href="index.html">← Back</a></footer>
+
+<script>
+// Dark mode
+document.getElementById('toggleTheme').addEventListener('click', () => {
+  document.body.classList.toggle('dark');
+});
+
+// Basic form validation
+document.getElementById('signup').addEventListener('submit', (e) => {
+  e.preventDefault();
+  const em = document.getElementById('em');
+  const pw = document.getElementById('pw');
+  const errors = [];
+  if(!em.value || !em.checkValidity()) errors.push('Enter a valid email.');
+  if(!pw.value || pw.value.length < 6) errors.push('Password must be 6+ chars.');
+  const zone = document.getElementById('errors');
+  if(errors.length){
+    zone.textContent = errors.join(' ');
+    zone.style.color = 'crimson';
+  }else{
+    zone.textContent = 'Success! (client-side only demo)';
+    zone.style.color = 'green';
+    e.target.reset();
+  }
+});
+
+// Calculator
+document.getElementById('calcBtn').addEventListener('click', () => {
+  const a = parseFloat(document.getElementById('a').value);
+  const b = parseFloat(document.getElementById('b').value);
+  const op = document.getElementById('op').value;
+  let result = NaN;
+  if(!Number.isNaN(a) && !Number.isNaN(b)){
+    switch(op){
+      case '+': result = a + b; break;
+      case '-': result = a - b; break;
+      case '*': result = a * b; break;
+      case '/': result = b !== 0 ? a / b : '∞'; break;
+    }
+  }
+  document.getElementById('out').textContent = String(result);
+});
+
+// DOM list
+document.getElementById('addTodo').addEventListener('click', () => {
+  const input = document.getElementById('todoInput');
+  const text = input.value.trim();
+  if(!text) return;
+  const li = document.createElement('li');
+  li.textContent = text;
+  li.addEventListener('click', () => li.remove());
+  document.getElementById('todoList').appendChild(li);
+  input.value='';
+});
+</script>
+</body>
+</html>

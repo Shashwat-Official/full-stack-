@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>HTML — Structure & Semantics</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="wrapper">
+  <h1>HTML: Semantic Structure</h1>
+  <p>HTML gives content <em>meaning</em> using semantic elements so browsers, assistive tech, and search engines understand the page.</p>
+</header>
+
+<main class="wrapper grid-2">
+  <section class="card">
+    <h2>Semantic Layout</h2>
+    <div class="code" aria-label="semantic-layout">
+&lt;header&gt;branding&lt;/header&gt;
+&lt;nav&gt;site links&lt;/nav&gt;
+&lt;main&gt;
+  &lt;article&gt;primary content&lt;/article&gt;
+  &lt;aside&gt;related info&lt;/aside&gt;
+&lt;/main&gt;
+&lt;footer&gt;copyright&lt;/footer&gt;
+    </div>
+    <p>This page itself uses <code>&lt;header&gt;, &lt;main&gt;, &lt;section&gt;, &lt;article&gt;, &lt;footer&gt;</code>.</p>
+  </section>
+
+  <section class="card">
+    <h2>Lists & Links</h2>
+    <ul>
+      <li>Unordered list item</li>
+      <li>Another item with a <a href="https://developer.mozilla.org/en-US/docs/Web/HTML" target="_blank" rel="noopener">reference link</a></li>
+    </ul>
+    <ol>
+      <li>Step one</li>
+      <li>Step two</li>
+    </ol>
+  </section>
+
+  <section class="card">
+    <h2>Table</h2>
+    <table aria-describedby="tcap">
+      <caption id="tcap">Simple accessible table</caption>
+      <thead>
+        <tr><th>Feature</th><th>Description</th></tr>
+      </thead>
+      <tbody>
+        <tr><td>Semantic tags</td><td>Convey structure</td></tr>
+        <tr><td>Alt text</td><td>Describes images</td></tr>
+        <tr><td>Labels</td><td>Bind text to form controls</td></tr>
+      </tbody>
+    </table>
+  </section>
+
+  <section class="card">
+    <h2>Form (with labels & validation attributes)</h2>
+    <form id="contact" action="#" method="post" novalidate>
+      <label for="name">Name</label>
+      <input id="name" name="name" type="text" required minlength="2" aria-describedby="nameHelp">
+      <div id="nameHelp" class="small text-muted">At least 2 characters.</div>
+
+      <label for="email">Email</label>
+      <input id="email" name="email" type="email" required>
+
+      <label for="topic">Topic</label>
+      <select id="topic" name="topic">
+        <option>General</option><option>Support</option><option>Feedback</option>
+      </select>
+
+      <label for="msg">Message</label>
+      <textarea id="msg" name="msg" rows="4"></textarea>
+
+      <button type="submit">Submit</button>
+    </form>
+    <p class="small text-muted">Client-side validation enhanced on the JavaScript page.</p>
+  </section>
+</main>
+
+<footer class="wrapper small text-muted"><a href="index.html">← Back</a></footer>
+</body>
+</html>
